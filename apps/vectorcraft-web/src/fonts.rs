@@ -19,6 +19,8 @@ use wasm_bindgen_futures::JsFuture;
 const STARTUP_TIMEOUT_MS: i32 = 20_000;
 /// Per background face.
 const BACKGROUND_TIMEOUT_MS: i32 = 120_000;
+/// The interface's Korean face. Drawings need it too: without it Korean type shows as boxes.
+const KOREAN: &str = "NanumGothic";
 /// Background fetches at once, leaving the connection to the app's own requests.
 const BACKGROUND_PARALLEL: usize = 4;
 
@@ -71,7 +73,7 @@ pub fn spawn_background_fonts(ctx: egui::Context) {
     if BACKGROUND_STARTED.with(|s| s.replace(true)) {
         return;
     }
-    let queue: Rc<Vec<&'static WebFont>> = Rc::new(WEB_FONTS.iter().filter(|f| !f.startup && !f.demand).collect());
+    let queue: Rc<Vec<&'static WebFont>> = Rc::new(WEB_FONTS.iter().filter(|f| !f.startup && (!f.demand || f.family == KOREAN)).collect());
     let next = Rc::new(Cell::new(0usize));
     for _ in 0..BACKGROUND_PARALLEL.min(queue.len()) {
         let (queue, next, ctx) = (queue.clone(), next.clone(), ctx.clone());

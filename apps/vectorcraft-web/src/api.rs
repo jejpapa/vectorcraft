@@ -14,6 +14,7 @@
 //! await vectorcraft.commands()                                 // command list
 //! const {data} = await vectorcraft.screenshot()                // the canvas as PNG (base64)
 //! await vectorcraft.openFile("logo.svg", bytes)               // opened as a dropped file is
+//! vectorcraft.addFont(bytes)                                   // a TTF or OTF for this visit
 //! vectorcraft.captureDownloads(true)                           // saves stay in the page…
 //! vectorcraft.files(); await vectorcraft.readFile("logo.png")  // …to be read back
 //! ```
@@ -179,6 +180,17 @@ pub fn install() -> Result<(), JsValue> {
             });
             repaint();
             JsValue::from_bool(queued)
+        })
+        .into_js_value(),
+    )?;
+    // The number of faces added: 0 for a file that is no font or is already loaded.
+    set_fn(
+        &obj,
+        "addFont",
+        Closure::<dyn Fn(js_sys::Uint8Array) -> JsValue>::new(|bytes: js_sys::Uint8Array| {
+            let added = vectorcraft_text::FontDb::global().add_font(bytes.to_vec());
+            repaint();
+            JsValue::from_f64(added as f64)
         })
         .into_js_value(),
     )?;
