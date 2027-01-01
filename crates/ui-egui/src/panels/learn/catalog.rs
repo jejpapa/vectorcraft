@@ -1,4 +1,4 @@
-//! The Learn panel's tutorials, VectorCraft's own short lessons, grouped by skill. The text is
+//! The Learn panel's tutorials, Vector for All's own short lessons, grouped by skill. The text is
 //! English data: the panel shows it as written in every interface language.
 
 /// One step of a tutorial: what to do, and the tool it chooses or the command it runs, if any.
@@ -17,14 +17,14 @@ impl Step {
     /// names no tool or has no bracketed name.
     pub fn tool_name(&self) -> Option<(&'static str, &'static str, &'static str)> {
         self.tool?;
-        let (before, rest) = self.text.split_once('[')?;
+        let (before, rest) = crate::i18n::t(self.text).split_once('[')?;
         let (name, after) = rest.split_once(']')?;
         Some((before, name, after))
     }
 
     /// The text as it reads, without the brackets around the tool's name.
     pub fn plain(&self) -> String {
-        self.text.replace(['[', ']'], "")
+        crate::i18n::t(self.text).replace(['[', ']'], "")
     }
 }
 
@@ -61,7 +61,7 @@ const fn command(text: &'static str, id: &'static str) -> Step {
 pub const SKILLS: &[Skill] = &[
     Skill {
         id: "essentials",
-        title: "Best of VectorCraft",
+        title: "Best of Vector for All",
         tutorials: &[
             Tutorial {
                 id: "draw-and-color",

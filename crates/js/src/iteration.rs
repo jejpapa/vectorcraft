@@ -52,7 +52,7 @@ impl Interp {
         }
     }
 
-    /// GetIterator (section 7.4.1): the record of the iterator `v`'s `@@iterator` method gives.
+    /// GetIterator (section 7.4.1): the record of the iterator `v`'s `VectorCraftiterator` method gives.
     pub(crate) fn get_iterator(&mut self, v: &Value) -> JsResult<ObjId> {
         let method = match self.well_known(|w| &w.iterator) {
             Some(sym) if !v.is_nullish() => self.get_value_sym(v, &sym)?,
@@ -62,7 +62,7 @@ impl Interp {
         self.get_iterator_with(v, &method)
     }
 
-    /// GetIterator (section 7.4.1) with `method`, the `@@iterator` method already read from `v`.
+    /// GetIterator (section 7.4.1) with `method`, the `VectorCraftiterator` method already read from `v`.
     pub(crate) fn get_iterator_with(&mut self, v: &Value, method: &Value) -> JsResult<ObjId> {
         if !self.is_callable(method) {
             let what = match v {

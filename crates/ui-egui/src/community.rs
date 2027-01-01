@@ -12,13 +12,13 @@ use egui::{Color32, Ui};
 use crate::VectorcraftApp;
 
 /// Discord's brand colour (a colour, not a logo).
-const DISCORD: Color32 = Color32::from_rgb(0x58, 0x65, 0xF2);
+const DISCORD: Color32 = Color32::from_rgb(0x8F, 0xB0, 0xFF);
 
 /// The Discord button: the app's filled push button with no edge, as production's app bar drew it, with Discord's colour
 /// on its icon alone. It opens the community link.
 pub fn discord_button(app: &mut VectorcraftApp, ui: &mut Ui) {
-    let icon = IconSpec::svg(IconId::new("message-circle")).data_color(DataColor::new(DISCORD));
-    let shown = Button::new(tl!("Discord")).icon(icon).tooltip(tl!("Join the ArtCraft community on Discord (discord.gg/artcraft)")).show(ui);
+    let icon = IconSpec::svg(IconId::new("house")).data_color(DataColor::new(DISCORD));
+    let shown = Button::new(tl!("Resources for All")).icon(icon).tooltip(tl!("Free photos, pictures, icons and templates")).show(ui);
     if shown.clicks > 0 {
         app.open_link("help.discord");
     }
@@ -30,9 +30,9 @@ pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {
     let l = app.session.execute("help.links", &serde_json::json!({})).unwrap_or_default();
     let url = |k: &str| l[k].as_str().unwrap_or("").to_string();
     [
-        (tl!("ArtCraft website"), url("website")),
-        (tl!("VectorCraft on getartcraft.com"), url("appPage")),
-        (tl!("Source code on GitHub"), url("github")),
+        (tl!("My Drive"), url("website")),
+        (tl!("All Editors"), url("appPage")),
+        (tl!("Open-source Licenses"), url("github")),
     ]
 }
 
@@ -83,7 +83,7 @@ mod tests {
         crate::i18n::set_current(crate::i18n::Lang::EN);
         let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), Default::default());
         let links = link_urls(&mut app);
-        assert_eq!(links.each_ref().map(|(label, _)| *label), ["ArtCraft website", "VectorCraft on getartcraft.com", "Source code on GitHub"]);
+        assert_eq!(links.each_ref().map(|(label, _)| *label), ["ArtCraft website", "Vector for All on getartcraft.com", "Source code on GitHub"]);
         for (label, url) in &links {
             assert!(url.starts_with("https://"), "{label}: {url}");
         }

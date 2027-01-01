@@ -198,7 +198,7 @@ pub fn in_isolation(doc: &Document, isolation: Option<NodeId>, id: NodeId) -> bo
 pub const DEFAULT_THEME_HANDLE_SIDE: f64 = 8.0;
 
 /// The least side (screen points) of a bounding-box handle, however small the theme's handle and
-/// Selection & Anchor Display › Size make it: VectorCraft's own limit.
+/// Selection & Anchor Display › Size make it: Vector for All's own limit.
 const MIN_BOX_HANDLE_SIDE: f64 = 1.0;
 
 /// The side (screen points) the canvas draws the selection's bounding-box handles at:

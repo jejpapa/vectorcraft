@@ -190,9 +190,9 @@ pub(crate) struct Es2015Objects {
     pub(crate) symbol_proto: ObjId,
     pub(crate) array_iterator_proto: ObjId,
     pub(crate) string_iterator_proto: ObjId,
-    /// `%ArrayProto_values%`, the `@@iterator` of every `arguments` object.
+    /// `%ArrayProto_values%`, the `VectorCraftiterator` of every `arguments` object.
     pub(crate) array_values: ObjId,
-    /// `Function.prototype[@@hasInstance]`.
+    /// `Function.prototype[VectorCrafthasInstance]`.
     pub(crate) has_instance: ObjId,
     /// `%GeneratorPrototype%`, which each generator function's `prototype` inherits from.
     pub(crate) generator_proto: ObjId,
@@ -613,7 +613,7 @@ impl Interp {
     }
 
     /// Steps 2 and 3 of ToPrimitive (section 7.1.1): the result of the object's
-    /// `@@toPrimitive` method called with the hint, or `None` when it has none. Code run without
+    /// `VectorCrafttoPrimitive` method called with the hint, or `None` when it has none. Code run without
     /// [`crate::Options::es2015`] reads no such method, even in a realm that has the well-known
     /// Symbols from an earlier run.
     pub(crate) fn exotic_to_primitive(&mut self, o: ObjId, v: &Value, hint: Hint) -> JsResult<Option<Value>> {
@@ -641,7 +641,7 @@ impl Interp {
     }
 
     /// Steps 2 to 4 of InstanceofOperator (section 12.10.4): the answer of `f`'s
-    /// `@@hasInstance` method, or `None` when `f` is not an object or has none. Code run without
+    /// `VectorCrafthasInstance` method, or `None` when `f` is not an object or has none. Code run without
     /// [`crate::Options::es2015`] reads no such method, so `instanceof` keeps the ECMAScript 5.1
     /// check that the right side is a function.
     pub(crate) fn has_instance_hook(&mut self, v: &Value, f: &Value) -> JsResult<Option<bool>> {
@@ -661,7 +661,7 @@ impl Interp {
     }
 
     /// For the target of a bound function in OrdinaryHasInstance (section 7.3.21, step 2): the
-    /// answer of its own `@@hasInstance` method when that is not `Function.prototype`'s, whose
+    /// answer of its own `VectorCrafthasInstance` method when that is not `Function.prototype`'s, whose
     /// answer is the one the caller goes on to give.
     pub(crate) fn bound_target_hook(&mut self, v: &Value, target: ObjId) -> JsResult<Option<bool>> {
         let default = self.symbols.objects.map(|o| o.has_instance);
@@ -674,7 +674,7 @@ impl Interp {
         }
     }
 
-    /// `target[@@hasInstance]` when it is callable, `None` when it is absent or the code runs
+    /// `target[VectorCrafthasInstance]` when it is callable, `None` when it is absent or the code runs
     /// without [`crate::Options::es2015`]; anything else throws a `TypeError`.
     fn has_instance_handler(&mut self, target: ObjId) -> JsResult<Option<ObjId>> {
         if !self.options.es2015 {
@@ -689,7 +689,7 @@ impl Interp {
         }
     }
 
-    /// The `@@toStringTag` of `o` when it is a string (section 19.1.3.6, steps 15 and 16). Code
+    /// The `VectorCrafttoStringTag` of `o` when it is a string (section 19.1.3.6, steps 15 and 16). Code
     /// run without [`crate::Options::es2015`] reads no tag, so it gets the ECMAScript 5.1 result
     /// even in a realm that has the well-known Symbols from an earlier run.
     pub(crate) fn string_tag_of(&mut self, o: ObjId) -> JsResult<Option<Str>> {

@@ -8,9 +8,9 @@
 //! entries hold their key weakly: the collector removes an entry once its key is reachable only
 //! through it ([`crate::heap::Heap::collect`]), and they have no size and cannot be listed.
 //!
-//! The constructors read their argument through its `@@iterator` method (GetIterator, section
+//! The constructors read their argument through its `VectorCraftiterator` method (GetIterator, section
 //! 7.4.1), and close the iterator when adding an entry throws (IteratorClose, section 7.4.6).
-//! `Map.prototype[@@iterator]` is `entries`, `Set.prototype[@@iterator]` is `values`, and the
+//! `Map.prototype[VectorCraftiterator]` is `entries`, `Set.prototype[VectorCraftiterator]` is `values`, and the
 //! iterators inherit from `%IteratorPrototype%`. Every entry added is checked against the heap
 //! limit before it is added, and every entry visited takes a unit of fuel.
 
@@ -140,7 +140,7 @@ pub(super) fn install(interp: &mut Interp) -> JsResult<()> {
     // `Set.prototype.keys` is the same function object as `values` (section 23.2.3.8).
     let values = interp.get_from(set_proto, &key("values"), &Value::Object(set_proto))?;
     interp.define(set_proto, key("keys"), Prop::Data { value: values.clone(), flags: crate::heap::HIDDEN })?;
-    // `Map.prototype[@@iterator]` is `entries` and `Set.prototype[@@iterator]` is `values`
+    // `Map.prototype[VectorCraftiterator]` is `entries` and `Set.prototype[VectorCraftiterator]` is `values`
     // (sections 23.1.3.12 and 23.2.3.11).
     if let Some(iterator) = interp.well_known(|w| &w.iterator) {
         let entries = interp.get_from(map_proto, &key("entries"), &Value::Object(map_proto))?;
@@ -168,7 +168,7 @@ pub(super) fn install(interp: &mut Interp) -> JsResult<()> {
     }
 
     // The iterators' prototypes inherit from `%IteratorPrototype%` (sections 23.1.5.2, 23.2.5.2
-    // and 22.1.5.2), whose `@@iterator` gives the iterator itself.
+    // and 22.1.5.2), whose `VectorCraftiterator` gives the iterator itself.
     let iterator_proto =
         interp.symbols.objects.and_then(|o| interp.heap.object(o.array_iterator_proto).and_then(|p| p.proto)).unwrap_or(object_proto);
     for source in [IterSource::Map, IterSource::Set, IterSource::Array] {

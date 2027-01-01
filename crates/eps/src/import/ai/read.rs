@@ -21,7 +21,7 @@
 //! - State: hidden `Xw`, locked `A`, transparency `mode opacity isolate knockout shape Xy`.
 //! - Names: an `/ArtDictionary` after an object, its `AI10_ArtUID` the name's XML id.
 //! - Artboards: the `ArtboardArray` of the `/Document` dictionary, with each one's display
-//!   options, else `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; VectorCraft's own default,
+//!   options, else `%AI3_Cropmarks`, else the art size (`%AI5_ArtSize`; Vector for All's own default,
 //!   US Letter, in a `.ai` of versions 3 and 4, which don't give it) around the template box's center (`%AI3_TemplateBox`,
 //!   `%%TemplateBox` in older files), which the version 7 specification (§2.2) puts at the
 //!   artboard's center, else (a file in the legacy format another app wrote) the bounding box.
@@ -76,8 +76,8 @@
 //!   marks it as the tile's box (`AIPattern_Editor_Backing_Tile_Rect`) is left out of the art. An
 //!   image's matrix there, like a gradient's, is written about the canvas point of art space's
 //!   origin (the template box's), not in art space (`Reader::image_space`), in Illustrator's data
-//!   and in VectorCraft's that says so (`%%VectorCraftPatternRasterSpace: CanvasOrigin`); others
-//!   are read in the tile's own space, where VectorCraft's earlier saves have it. In
+//!   and in Vector for All's that says so (`%%VectorCraftPatternRasterSpace: CanvasOrigin`); others
+//!   are read in the tile's own space, where Vector for All's earlier saves have it. In
 //!   the version 7 form (§3.4) a list
 //!   of layers follows the tile, `[ (colors) @ (tile) & … ] E`, each layer's tile read from its
 //!   string with the colors' state (`_ &`: the tile's box filled). A fill or stroke with one:
@@ -251,7 +251,7 @@ pub struct Structure {
     pub page_widths: vectorcraft_pdf::PageWidths,
     /// The file's `%AI24_LargeCanvasScale` (1 when it declares none), applied or not.
     pub canvas_scale: f64,
-    /// The data's symbols are at their own size, whatever its scale: VectorCraft wrote it (its
+    /// The data's symbols are at their own size, whatever its scale: Vector for All wrote it (its
     /// `%%Creator` is [`crate::ai_editing::CREATOR_TEXT`]).
     pub symbols_own_size: bool,
     /// The objects by their XML id (`AI10_ArtUID`), a text object by its slot's id, and the slot of
@@ -755,7 +755,7 @@ struct Reader<'a> {
     /// The header has [`crate::ai_editing::PATTERN_RASTER_CANVAS`].
     pattern_raster_canvas: bool,
     /// This reader reads a pattern's definition whose images are written about the canvas point of
-    /// art space's origin ([`Reader::image_space`]): Illustrator's data, and VectorCraft's that says so.
+    /// art space's origin ([`Reader::image_space`]): Illustrator's data, and Vector for All's that says so.
     tile_images_about_canvas: bool,
     /// `%AI5_RulerUnits` from the header (Illustrator 7 spec table 3, plus centimeters and pixels).
     ruler_units: Option<u8>,

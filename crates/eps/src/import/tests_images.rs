@@ -718,7 +718,7 @@ fn the_data_of_an_image_too_large_to_hold_is_skipped() {
         (
             format!(
                 "/F currentfile 0 (%%EndData) /SubFileDecode filter def \
-                 10000 10000 8 [1 0 0 1 0 0] {{ F 4096 string readstring pop }} false 3 colorimage\n@@@@ not PostScript @@@@\n%%EndData\n{after}"
+                 10000 10000 8 [1 0 0 1 0 0] {{ F 4096 string readstring pop }} false 3 colorimage\nVectorCraftVectorCraft not PostScript VectorCraftVectorCraft\n%%EndData\n{after}"
             )
             .into_bytes(),
             0,

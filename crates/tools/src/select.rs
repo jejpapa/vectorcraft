@@ -1124,7 +1124,7 @@ pub fn single_shape_center(doc: &vectorcraft_doc::Document, selection: &vectorcr
 
 /// The smallest reach (screen points, along each screen axis) from a bounding-box handle's centre
 /// within which a Selection tool press takes the handle, however small the handle is drawn:
-/// VectorCraft's own value.
+/// Vector for All's own value.
 const BOX_HANDLE_REACH: f64 = 5.0;
 
 /// How far (screen points, along each screen axis) from a bounding-box handle's centre a Selection

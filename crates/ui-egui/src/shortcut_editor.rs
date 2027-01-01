@@ -29,7 +29,7 @@ use crate::shortcut_sheet::PageSize;
 use crate::type_editing::TypeEditorCommand;
 use crate::{VectorcraftApp, menus};
 
-pub const PRESETS: &[&str] = &["VectorCraft Defaults", "Classic Defaults"];
+pub const PRESETS: &[&str] = &["Vector for All Defaults", "Classic Defaults"];
 pub const CUSTOM: &str = "Custom";
 /// Set names earlier versions saved: (old name, current name).
 pub const LEGACY_PRESETS: &[(&str, &str)] = &[("Illustrator Defaults", "Classic Defaults")]; // brand-ok: legacy preference value
@@ -1059,7 +1059,7 @@ pub(crate) fn own_plugin_text_of(key: &str) -> Option<(String, String)> {
 /// Reads a set in the `vectorcraft-shortcuts` form earlier versions wrote: its name (an earlier
 /// name maps to today's; none is [`CUSTOM`]) and its overrides, with its hold shortcuts.
 pub fn import_json(v: &Value) -> Result<(String, Overrides), String> {
-    let o = v.get("overrides").and_then(Value::as_object).ok_or("not a VectorCraft shortcut set (missing `overrides`)")?;
+    let o = v.get("overrides").and_then(Value::as_object).ok_or("not a Vector for All shortcut set (missing `overrides`)")?;
     for (k, v) in o {
         let s = v.as_str().ok_or_else(|| format!("shortcut for `{k}` must be a string"))?;
         if !s.is_empty() && stored::parse_vc(s).is_none() {
@@ -1124,7 +1124,7 @@ impl TextFormat {
     }
 
     fn file_name(self) -> String {
-        format!("VectorCraft Shortcuts.{}", self.extension())
+        format!("Vector for All Shortcuts.{}", self.extension())
     }
 
     /// `path` with `format`'s extension: kept when it has it in any letter case, the extension of
@@ -1290,12 +1290,12 @@ fn options() -> Options {
         o.own_areas = true;
         o.areas = vec![
             Area::new("tools", "Tools", is_app_tool),
-            // VectorCraft has no painting-tool opacity commands. Leave their saved bindings in the set.
+            // Vector for All has no painting-tool opacity commands. Leave their saved bindings in the set.
             Area::new("menu", MENU_COMMANDS, |def| !is_tool(def) && !def.command.id.starts_with("toolOpacity.opacity_")),
         ];
         o.summary = false;
         o.accept = Some(Box::new(accept));
-        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "VectorCraft shortcut set", &["json"])];
+        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "Vector for All shortcut set", &["json"])];
         o.export_formats = TextFormat::ALL.map(TextFormat::format).to_vec();
     })
 }
@@ -1575,7 +1575,7 @@ fn is_click_text(text: &str) -> bool {
     Binding::parse(text).is_ok_and(|b| b.trigger.is_click())
 }
 
-/// Removes the mouse-button bindings from a set's entries, which no VectorCraft shortcut runs
+/// Removes the mouse-button bindings from a set's entries, which no Vector for All shortcut runs
 /// from. An entry left with no binding gets its defaults on platform `p` back, without the ones
 /// the set gives to another command ([`restore_defaults`]). Returns whether anything was removed.
 pub(crate) fn drop_clicks(overrides: &mut Overrides, p: craft::keymap::Platform) -> bool {
@@ -1658,12 +1658,12 @@ pub(crate) fn drop_saved_clicks(sets: &mut Profiles) {
     let _ = sets.select(&active, &BUILTINS);
 }
 
-/// A chord in VectorCraft's spelling.
+/// A chord in Vector for All's spelling.
 fn parse_chord(text: &str) -> Result<craft::keymap::Chord, String> {
     stored::parse_vc(text).ok_or_else(|| format!("can't parse shortcut `{text}`"))
 }
 
-/// A shortcut in VectorCraft's spelling: a chord `X`, a double press `X X` or a hold `Hold X` (kb.C13b).
+/// A shortcut in Vector for All's spelling: a chord `X`, a double press `X X` or a hold `Hold X` (kb.C13b).
 fn parse_trigger(text: &str) -> Result<Trigger, String> {
     let text = text.trim();
     if let Some(chord) = text.strip_prefix("Hold ") {
@@ -1878,7 +1878,7 @@ fn export(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let sets = &app.ui.shortcut_sets;
     let json = sets.export(sets.active_name(&BUILTINS), &BUILTINS).map_err(|e| e.to_string())?;
     let filters = file_asks::filters(&[("Shortcut sets", &["json"])]);
-    crate::io::save::write_named_as(app, path, "VectorCraft Shortcuts.json", filters, json.into_bytes(), |_, path| Ok(json!({ "path": path })))
+    crate::io::save::write_named_as(app, path, "Vector for All Shortcuts.json", filters, json.into_bytes(), |_, path| Ok(json!({ "path": path })))
 }
 
 /// `shortcuts.exportText {path?, format?, pageSize?}`: the set in use as text, a shortcut sheet or
@@ -2000,7 +2000,7 @@ fn import_bytes(app: &mut VectorcraftApp, name: &str, bytes: &[u8]) -> Result<Va
 }
 
 /// An error naming the first entry of the craft-keymap set `text` with a binding on a mouse
-/// button, which no VectorCraft shortcut runs from. A set that does not read is left to its import.
+/// button, which no Vector for All shortcut runs from. A set that does not read is left to its import.
 fn refuse_clicks(text: &str) -> Result<(), String> {
     let Ok(doc) = serde_json::from_str::<Value>(text) else { return Ok(()) };
     let Some(overrides) = doc.get("overrides").and_then(|v| Overrides::deserialize(v).ok()) else { return Ok(()) };
@@ -2085,7 +2085,7 @@ mod tests {
         Keymap::new(crate::keymap::catalog_defs(p, &snapshot()), Scopes::new(), p).with_overrides(overrides)
     }
 
-    /// Overrides of entry keys, in VectorCraft's spelling.
+    /// Overrides of entry keys, in Vector for All's spelling.
     fn overrides(entries: Value) -> Overrides {
         stored::from_value(entries)
     }
@@ -2096,7 +2096,7 @@ mod tests {
         rows.as_array().and_then(|rows| rows.iter().find(|r| r["id"] == id).cloned())
     }
 
-    /// A chord in VectorCraft's spelling, as the commands report it.
+    /// A chord in Vector for All's spelling, as the commands report it.
     fn spelled(text: &str) -> String {
         parse_chord(text).unwrap().to_string()
     }

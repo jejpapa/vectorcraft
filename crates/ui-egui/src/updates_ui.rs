@@ -11,8 +11,8 @@ use craft::update::stack_dialogs::{CheckChoice, UpdateCheckDialog, UpdatePromptD
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::updater::{Action, Status, Updater};
 
-/// Whether this build checks for, downloads and installs VectorCraft's releases itself. A nightly
-/// does not: ArtCraft Launcher manages its updates, and the updater keeps its records, downloads
+/// Whether this build checks for, downloads and installs Vector for All's releases itself. A nightly
+/// does not: Resources for All manages its updates, and the updater keeps its records, downloads
 /// and logs in the stable app's folders (`%LOCALAPPDATA%\VectorCraft` on Windows), which the
 /// profile fence refuses.
 #[cfg(not(target_arch = "wasm32"))]
@@ -123,8 +123,8 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
                 // One notice is enough: a second Check while it is open shows nothing new.
                 if !h.is_open::<HostedAlert>() {
                     h.open(HostedAlert::new(Alert::new(
-                        tl!("VectorCraft Updates").to_string(),
-                        tl!("VectorCraft Nightly's updates come from ArtCraft Launcher.").to_string(),
+                        tl!("Vector for All Updates").to_string(),
+                        tl!("Vector for All Nightly's updates come from Resources for All.").to_string(),
                     )));
                 }
             });
@@ -145,7 +145,7 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
     #[cfg(target_arch = "wasm32")]
     dialogs.with(|h| {
         h.open(HostedAlert::new(Alert::new(
-            tl!("VectorCraft Updates").to_string(),
+            tl!("Vector for All Updates").to_string(),
             tl!("Update check is not supported in the web browser.").to_string(),
         )));
     });
@@ -332,7 +332,7 @@ mod tests {
         craft::update::Release {
             tag: "v99.0.0".into(),
             version: craft::update::parse_version("99.0.0"),
-            name: "VectorCraft 99.0.0".into(),
+            name: "Vector for All 99.0.0".into(),
             html_url: "https://github.com/storytold/vectorcraft/releases/tag/v99.0.0".into(),
             ..Default::default()
         }
@@ -650,7 +650,7 @@ mod tests {
         assert!(app.updates_rt.updater().is_some(), "a use builds the updater");
     }
 
-    /// A nightly keeps no updater: its check points at ArtCraft Launcher, and no frame or exit
+    /// A nightly keeps no updater: its check points at Resources for All, and no frame or exit
     /// hook starts a check, a download or an install.
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
@@ -677,7 +677,7 @@ mod tests {
         assert_eq!(opened, 0, "a nightly opens no update dialog on its own");
         // Asked to check, it says who manages its updates instead of asking about a release.
         check(&mut app).unwrap();
-        assert!(app.dialogs().unwrap().with(|h| h.is_open::<HostedAlert>()), "the check names ArtCraft Launcher");
+        assert!(app.dialogs().unwrap().with(|h| h.is_open::<HostedAlert>()), "the check names Resources for All");
     }
 
     #[test]

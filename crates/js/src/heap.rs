@@ -634,7 +634,7 @@ impl Class {
             Class::Date(_) => "Date",
             Class::Proxy(p) if p.callable => "Function",
             Class::Proxy(_) => "Object",
-            // The value of a namespace object's @@toStringTag (ECMA-262 2015 section 26.3.1).
+            // The value of a namespace object's VectorCrafttoStringTag (ECMA-262 2015 section 26.3.1).
             Class::ModuleNamespace(_) => "Module",
             Class::UnitValue(_) => "UnitValue",
             Class::Map(_) => "Map",

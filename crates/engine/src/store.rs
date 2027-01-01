@@ -1554,7 +1554,7 @@ impl Session {
     /// generation ([`put_grants`]). A signed file left empty is removed after raising the generation
     /// ([`take_signed_grants`]). The generation is never lowered: when the file can't be written or
     /// removed after the raise, the file in place grants nothing and its plug-ins ask again. A file
-    /// VectorCraft didn't write for this folder ([`Trust::Unsigned`]) grants nothing: a grant replaces it with a file that holds that grant alone, and removing one
+    /// Vector for All didn't write for this folder ([`Trust::Unsigned`]) grants nothing: a grant replaces it with a file that holds that grant alone, and removing one
     /// raises the generation ([`raise_generation`]), then takes out the entry for `id` and leaves the
     /// rest unsigned. Removing a grant when there is no file, or when the file grants nothing
     /// (unsigned, too large or not a list) and has no entry to take out, also raises the generation
@@ -1643,7 +1643,7 @@ impl Session {
             // The file grants nothing. A new grant replaces it with a signed file that holds that
             // grant alone; removing one takes its entry out and leaves the rest unsigned.
             (Trust::Unsigned, Some(_)) => {
-                log::warn!("replacing the stored plug-in grants {}: VectorCraft didn't write them for this folder", dir.join(GRANTS_FILE).display());
+                log::warn!("replacing the stored plug-in grants {}: Vector for All didn't write them for this folder", dir.join(GRANTS_FILE).display());
                 file.grants.clear();
                 file.other.clear();
             }
@@ -2359,7 +2359,7 @@ struct GrantsFile {
     grants: BTreeMap<String, vectorcraft_plugins::permissions::Grant>,
     /// The entries it can't use (a permission it doesn't know, an invalid id), as they were.
     other: Vec<serde_json::Value>,
-    /// Whether VectorCraft wrote the grants for this folder.
+    /// Whether Vector for All wrote the grants for this folder.
     trust: Trust,
     /// Whether there is a grants file: `false` when there is none, and the file is then empty and
     /// [`Trust::Signed`].
@@ -2373,7 +2373,7 @@ impl GrantsFile {
     }
 }
 
-/// Whether a grants file was written by VectorCraft for its folder ([`grant_keys`]).
+/// Whether a grants file was written by Vector for All for its folder ([`grant_keys`]).
 #[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
 enum Trust {
     /// There is no file, or it is at the generation kept for its folder and carries the MAC of that
@@ -2407,7 +2407,7 @@ struct SignedGrants {
 }
 
 /// Tests: a grants file for the plug-in store `dir` that holds `grants` (a JSON list, written as it
-/// is) at the generation kept for `dir`, with their MAC made with the key in use, as VectorCraft
+/// is) at the generation kept for `dir`, with their MAC made with the key in use, as Vector for All
 /// writes one.
 #[cfg(test)]
 pub(crate) fn signed_grants_file(dir: &Path, grants: &str) -> Vec<u8> {
@@ -2610,7 +2610,7 @@ fn read_grants(dir: &Path) -> Result<GrantsFile, GrantsError> {
     };
     if trust == Trust::Unsigned {
         log::warn!(
-            "the stored plug-in grants {} were not written by VectorCraft for this folder: the plug-ins that list permissions ask for them again",
+            "the stored plug-in grants {} were not written by Vector for All for this folder: the plug-ins that list permissions ask for them again",
             path.display()
         );
     }
@@ -2635,7 +2635,7 @@ fn read_grants(dir: &Path) -> Result<GrantsFile, GrantsError> {
 }
 
 /// The grants kept in the plug-in store `dir` that this version can use, by plug-in id: none when
-/// there is no grants file, when VectorCraft didn't write it for `dir` or that can't be checked
+/// there is no grants file, when Vector for All didn't write it for `dir` or that can't be checked
 /// ([`Trust`]), and none, with a log record, when it is too large, can't be read or doesn't hold a
 /// list.
 fn stored_grants(dir: &Path) -> BTreeMap<String, vectorcraft_plugins::permissions::Grant> {

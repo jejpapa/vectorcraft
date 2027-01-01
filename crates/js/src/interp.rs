@@ -4956,7 +4956,7 @@ impl Interp {
     }
 
     /// ToPrimitive (section 9.1) through [[DefaultValue]] (section 8.12.8). In a realm with
-    /// [`crate::Options::es2015`], an object's `@@toPrimitive` method is called first when it
+    /// [`crate::Options::es2015`], an object's `VectorCrafttoPrimitive` method is called first when it
     /// has one (ECMA-262 11th edition, section 7.1.1).
     #[allow(clippy::wrong_self_convention)]
     pub(crate) fn to_primitive(&mut self, v: &Value, hint: Hint) -> JsResult<Value> {
@@ -4968,10 +4968,10 @@ impl Interp {
     }
 
     /// [[DefaultValue]] (section 8.12.8) of the object `o`, which is `v`: ToPrimitive without the
-    /// `@@toPrimitive` method.
+    /// `VectorCrafttoPrimitive` method.
     pub(crate) fn ordinary_to_primitive(&mut self, o: ObjId, v: &Value, hint: Hint) -> JsResult<Value> {
         // Without a hint, a Date object converts as with the String hint. In a realm with
-        // `Options::es2015`, `Date.prototype[@@toPrimitive]` picks that order for a Date instead,
+        // `Options::es2015`, `Date.prototype[VectorCrafttoPrimitive]` picks that order for a Date instead,
         // and OrdinaryToPrimitive treats a missing hint as the Number hint (ECMA-262 11th edition,
         // sections 7.1.1.1 and 20.4.4.45).
         let date = hint == Hint::Default && !self.options.es2015 && matches!(self.heap.object(o).map(|ob| &ob.class), Some(Class::Date(_)));
@@ -5261,7 +5261,7 @@ impl Interp {
     }
 
     /// `instanceof` (sections 11.8.6 and 15.3.5.3). In a realm with [`crate::Options::es2015`],
-    /// the right side's `@@hasInstance` method answers when it has one (ECMA-262 11th edition,
+    /// the right side's `VectorCrafthasInstance` method answers when it has one (ECMA-262 11th edition,
     /// section 12.10.4).
     fn instance_of(&mut self, v: &Value, f: &Value) -> JsResult<bool> {
         if let Some(r) = self.has_instance_hook(v, f)? {
@@ -5278,7 +5278,7 @@ impl Interp {
     pub(crate) fn ordinary_has_instance(&mut self, v: &Value, f: &Value) -> JsResult<bool> {
         let Some(mut fid) = f.as_object().filter(|_| self.is_callable(f)) else { return Ok(false) };
         // A bound function answers for its target (section 15.3.4.5.3), or the target's own
-        // `@@hasInstance` method does.
+        // `VectorCrafthasInstance` method does.
         while let Some(Func::Bound { target, .. }) = self.func_of(&Value::Object(fid)) {
             self.use_fuel()?;
             fid = target;

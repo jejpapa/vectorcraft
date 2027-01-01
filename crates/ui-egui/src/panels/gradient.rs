@@ -1348,7 +1348,7 @@ fn edit_placement(app: &mut VectorcraftApp, key: &str, value: f64, phase: Live, 
 
 /// The Method menu: how a linear or radial gradient mixes the colours between its stops, Classic
 /// or Perceptual, or around the hue wheel one way or the other (Hue Clockwise and Hue
-/// Counterclockwise, VectorCraft's own methods).
+/// Counterclockwise, Vector for All's own methods).
 fn method_select(app: &mut VectorcraftApp, ui: &mut Ui, g: &GradientPaint, is_grad: bool) {
     let methods = [
         (GradientMethod::Classic, tl!("Classic")),

@@ -11,7 +11,7 @@
 //! recording, a plug-in run, another save or file comparison of the same document); text being
 //! typed is saved, as by File → Save. A round that finds the app busy tries again a second later.
 //! The one question a save can still ask is the one File → Save asks too: whether to replace a file
-//! another app changed since VectorCraft read or wrote it. Once that question is canceled, for an
+//! another app changed since Vector for All read or wrote it. Once that question is canceled, for an
 //! automatic save or for File → Save, the document is not saved automatically while the file stays
 //! the version it was asked about; a newer change to the file is asked about again. A location
 //! that refuses the write is reported once, as any failed save is but without File → Save's Save As

@@ -1,4 +1,4 @@
-//! CSV Rows: an example VectorCraft panel plug-in (plug-in ABI v1, see `docs/plugins.md`).
+//! CSV Rows: an example Vector for All panel plug-in (plug-in ABI v1, see `docs/plugins.md`).
 //!
 //! Its panel reads a CSV file picked with its file field. Place Text makes a text variable and a
 //! text frame bound to it for each of the file's columns, and a data set for each of its rows
@@ -23,7 +23,7 @@ const MANIFEST: &str = r#"{
   "api": 2,
   "permissions": ["ui.panel", "commands"],
   "commandAllowlist": ["variable.define", "text.create", "variable.bind", "dataset.new", "dataset.select", "dataset.prev", "dataset.next"],
-  "author": "VectorCraft contributors",
+  "author": "Vector for All contributors",
   "description": "Steps text bound to the columns of a CSV file through its rows; an example of a panel plug-in."
 }"#;
 

@@ -2,7 +2,7 @@
 //! handle on the circle the instances sit on sets its radius, and a splitter on the circle hides
 //! instances at the end of the ring while the others keep their places, as the public "Create
 //! radial repeats" page describes. With General › Repeat › Show a Center Handle on Radial Repeats
-//! on (VectorCraft's own, off by default), a handle at the center of the circle moves the center.
+//! on (Vector for All's own, off by default), a handle at the center of the circle moves the center.
 //! Drawing and hit testing share the document-space geometry of
 //! [`RadialHandles::of`]; a drag previews the existing Repeat Options command and commits as one
 //! undo step.

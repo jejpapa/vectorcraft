@@ -109,7 +109,7 @@ pub fn offer(app: &mut VectorcraftApp) -> bool {
     if let Some(first) = app.recovery.warnings.first() {
         app.status(first.clone());
     }
-    // Neither this app's own nor kept by another VectorCraft that is running.
+    // Neither this app's own nor kept by another Vector for All that is running.
     let left: Vec<Value> = r["copies"].as_array().into_iter().flatten().filter(|c| c["open"] == false && c["running"] == false).cloned().collect();
     if left.is_empty() {
         return false;

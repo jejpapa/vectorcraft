@@ -32,7 +32,7 @@ pub struct Loaded {
     /// A PDF, or a `.ai` or `.ait` that holds a PDF, read through the editor's own copy of its art
     /// that it carries (its layers), not from its PDF part alone.
     pub editing_data: bool,
-    /// A PDF, `.ai` or `.ait` that carries the editor's own copy of its art or a VectorCraft
+    /// A PDF, `.ai` or `.ait` that carries the editor's own copy of its art or a Vector for All
     /// document ([`super::carries_copy`]), whether it was read or not: its text follows `textAs`
     /// only, not `textAsDefault`.
     pub editor_copy: bool,
@@ -184,7 +184,7 @@ pub fn detect(name: &str, bytes: &[u8]) -> Option<&'static Format> {
         return format("svg");
     }
     // HP-GL has no signature: a file that starts with plotter instructions, named as one or with an
-    // extension no other format (text, the formats VectorCraft names as unsupported, and the files
+    // extension no other format (text, the formats Vector for All names as unsupported, and the files
     // File › Open takes in other ways included) reads.
     let ext = super::extension(name);
     let other = by_name.is_some_and(|f| f.id != "hpgl")
@@ -733,7 +733,7 @@ fn file_fonts_for_frame(t: &TextObject, fonts: &[ThreadFont]) -> Vec<FileFont> {
 /// Page `page_index` (0-based) read from a PDF or `.ai` (`read`, as [`super::page_document`] reads
 /// it) → (document, notes, false); for a `.ai` saved without PDF compatibility (its page only a
 /// placeholder), the file `name` read as `document.open` reads it with `opts`' password, from its
-/// editing copy alone → (document, notes, true). VectorCraft records that option in the native
+/// editing copy alone → (document, notes, true). Vector for All records that option in the native
 /// attachment; its PDF pages can still draw backgrounds or marks. So too, read with `opts` but every
 /// page, for the first page of a `.ai` or PDF whose PDF part can't be read and whose editing copy
 /// reads; the error of any other page stays.
@@ -786,7 +786,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     let fonts_generation = crate::cmd::fonts::generation();
     let format = detect(name, bytes).ok_or_else(|| match super::unsupported(&super::extension(name)) {
         Some(u) => err(format!("can't open `{}`: {}", file_name(name), u.hint)),
-        None => err(format!("can't open `{name}`: not a format VectorCraft reads (see document.formats)")),
+        None => err(format!("can't open `{name}`: not a format Vector for All reads (see document.formats)")),
     })?;
     let title = file_name(name);
     if opts.layer_comp.is_some() && !(matches!(format.id, "psd" | "psb") && opts.layers) {
@@ -856,7 +856,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             editor_copy = opened.as_ref().is_ok_and(super::carries_copy);
             let recovery_opts = opts;
             // Without `textAs`, `textAsDefault` decides the text of a PDF that carries neither an
-            // editor's copy of its art nor a VectorCraft document ([`LoadOptions::text_as_for`]).
+            // editor's copy of its art nor a Vector for All document ([`LoadOptions::text_as_for`]).
             let with_default;
             let opts = match opts.text_as_for(format.id, editor_copy) {
                 t if t != opts.text_as => {
@@ -1850,7 +1850,7 @@ pub fn raster_image(bytes: &[u8]) -> Result<RasterImage> {
     if (detected.is_none() || detected == Some(craft_image_codecs::Format::Pcx)) && super::pcxread::is_pcx(bytes) {
         return as_png(super::pcxread::decode(bytes, MAX_RASTER_ALLOC).map_err(err)?, None, ppi);
     }
-    let kind = detected.ok_or_else(|| err("not an image VectorCraft reads (see document.formats)"))?;
+    let kind = detected.ok_or_else(|| err("not an image Vector for All reads (see document.formats)"))?;
     let f = image_format(kind).ok_or_else(|| err(format!("{kind:?} images can't be opened (see document.formats)")))?;
     // A photo whose EXIF orientation turns or flips it (a camera held upright) is stored as it is
     // seen, so it places the way it was taken (#4284); the others keep their own bytes.
@@ -2023,7 +2023,7 @@ pub(super) fn stored(bytes: Vec<u8>, mime: &'static str, (width, height): (u32, 
 
 /// The keyword of the PNG text chunk holding the clipping path of the file a PNG was made from
 /// ([`png_with_clip`]).
-const CLIP_KEYWORD: &str = "VectorCraft clip";
+const CLIP_KEYWORD: &str = "Vector for All clip";
 
 /// Longest clipping path a PNG keeps (bytes of its JSON).
 const MAX_PNG_CLIP: usize = 16 << 20;
@@ -2051,7 +2051,7 @@ pub(crate) fn png_clip(png: &[u8]) -> Option<craft_geom::PathData> {
 
 /// The keyword of the PNG text chunk in which a linked DCS image's preview keeps the clipping path
 /// of its file ([`preview_with_clip`]), drawn under the nonzero rule. Place and Open do not read it.
-const DCS_CLIP_KEYWORD: &str = "VectorCraft DCS clip";
+const DCS_CLIP_KEYWORD: &str = "Vector for All DCS clip";
 
 /// The clipping path a linked DCS image's preview keeps ([`preview_with_clip`]), in the file's
 /// pixel space, while `blob` is that preview; `None` for other images, and past the limits
@@ -2078,8 +2078,8 @@ fn png_text<'a>(png: &'a [u8], keyword: &str) -> Option<&'a [u8]> {
 
 /// The sidecar timestamps recorded in a DCS preview, in TIFF plate-file order. They allow a later
 /// copy to be checked against the original image key even when the filesystem timestamps differ.
-const DCS_STAMPS_KEYWORD: &str = "VectorCraft DCS plate timestamps";
-const DCS_KEY_KEYWORD: &str = "VectorCraft DCS image key";
+const DCS_STAMPS_KEYWORD: &str = "Vector for All DCS plate timestamps";
+const DCS_KEY_KEYWORD: &str = "Vector for All DCS image key";
 
 /// Distinguish a legacy preview from one with unreadable plate identity metadata.
 pub(crate) fn has_dcs_identity(png: &[u8]) -> bool {

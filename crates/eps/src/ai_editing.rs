@@ -120,7 +120,7 @@
 //!   of the document defined in the setup after the patterns, in a non-printing block
 //!   (`%AI14_BeginSymbol`, `(name)`, `0 A`, `0 Xw`, `0 Ae`, the art in the symbol's space with y
 //!   down, the registration point as `AI13PatternRegistrationType` 1 to 9 from the top left, row by
-//!   row (VectorCraft's numbering, in the order the scripting reference lists the points), in the
+//!   row (Vector for All's numbering, in the order the scripting reference lists the points), in the
 //!   art's dictionary, `%AI10_EndSymbol`), each after those its art uses; the symbol
 //!   list after the palette (`%AI24_BeginSymbolList`, the names in the Symbols panel's order,
 //!   `%AI24_EndSymbolList`); each instance as `/SymbolInstance :`, `(name) /SymbolRef ,`, the
@@ -262,18 +262,18 @@ const ART_SIZE: u32 = 14400;
 const ART_FLAGS: &str = "0 0 0 1 0 0 1 0 0";
 /// `%AI5_TargetResolution` (§2.1.1).
 const TARGET_RESOLUTION: u32 = 800;
-/// The gridlines' gray: VectorCraft's default grid color (200 of 255).
+/// The gridlines' gray: Vector for All's default grid color (200 of 255).
 const GRID_GRAY: f64 = 200.0 / 255.0;
 
-/// `%%Creator`: the creator line VectorCraft writes in the header of the editing data. It names
-/// VectorCraft and the format's app, and holds no version number; the version is written on its
+/// `%%Creator`: the creator line Vector for All writes in the header of the editing data. It names
+/// Vector for All and the format's app, and holds no version number; the version is written on its
 /// own in `%%AI8_CreatorVersion` ([`CREATOR_VERSION`]). The reader reads the symbols of data with
 /// this creator at their own size, as [`export_ai_editing`] writes them on a large canvas.
-pub(crate) const CREATOR_TEXT: &str = "VectorCraft, editing data for Illustrator"; // brand-ok: the creator line VectorCraft writes
+pub(crate) const CREATOR_TEXT: &str = "Vector for All, editing data for Illustrator"; // brand-ok: the creator line Vector for All writes
 
-/// The header comment (after the `%` the reader's lexer takes off) that marks VectorCraft's data
+/// The header comment (after the `%` the reader's lexer takes off) that marks Vector for All's data
 /// whose pattern tiles' images are written about the canvas point of art space's origin, as
-/// Illustrator writes them. Data VectorCraft wrote without it has them in the tile's own space.
+/// Illustrator writes them. Data Vector for All wrote without it has them in the tile's own space.
 pub(crate) const PATTERN_RASTER_CANVAS: &str = "%VectorCraftPatternRasterSpace: CanvasOrigin";
 
 /// The first line of a PostScript file (the DSC version comment).
@@ -767,7 +767,7 @@ fn header(doc: &Document, o: &AiEditingOptions, w: &Writer, art: Rect, first: Re
     if !views.is_empty() {
         let _ = writeln!(s, "%AI5_OpenViewLayers: {views}");
     }
-    // Gridlines and subdivisions (§2.1.1, Table 6): in back, lines, in VectorCraft's grid gray.
+    // Gridlines and subdivisions (§2.1.1, Table 6): in back, lines, in Vector for All's grid gray.
     let (space, subdiv) = (ps::num(doc.grid.spacing), doc.grid.subdivisions);
     let gray = ps::num(GRID_GRAY);
     let _ = writeln!(s, "%AI7_GridSettings: {space} {subdiv} {space} {subdiv} 1 0 {gray} {gray} {gray} {gray} {gray} {gray}");

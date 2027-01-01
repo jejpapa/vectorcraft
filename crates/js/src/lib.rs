@@ -1,4 +1,4 @@
-//! JavaScript for VectorCraft's scripts: an ECMAScript 5.1 lexer and parser
+//! JavaScript for Vector for All's scripts: an ECMAScript 5.1 lexer and parser
 //! (<https://262.ecma-international.org/5.1/>), with the legacy forms of Annex B that older scripts
 //! use (octal literals and escapes outside strict mode, function declarations in blocks, the
 //! lenient regular expression patterns).
@@ -90,9 +90,9 @@
 //! `hasInstance`, `toPrimitive` and `toStringTag` with the hooks ToPrimitive, `instanceof` and
 //! `Object.prototype.toString` read, Symbol-keyed properties with `Object.getOwnPropertySymbols`,
 //! and iterator objects with a `next` method from `Array.prototype.values`, `keys`, `entries` and
-//! `@@iterator`, `String.prototype[@@iterator]` (by code point) and every `arguments` object.
-//! `Date.prototype[@@toPrimitive]` converts a Date without a hint as with the String hint, and an
-//! object without an `@@toPrimitive` method, a Date included, converts without a hint as with the
+//! `VectorCraftiterator`, `String.prototype[VectorCraftiterator]` (by code point) and every `arguments` object.
+//! `Date.prototype[VectorCrafttoPrimitive]` converts a Date without a hint as with the String hint, and an
+//! object without an `VectorCrafttoPrimitive` method, a Date included, converts without a hint as with the
 //! Number hint. A Symbol converted to a string or a number without `String(symbol)` or `toString` throws a
 //! `TypeError`. A string converts to a number in the `0b` and `0o` forms as well. Every iterator
 //! step and every prototype a Symbol-keyed lookup passes takes fuel, and every Symbol and registry
@@ -114,10 +114,10 @@
 //! collector removes once their keys are unreachable; and `ArrayBuffer`, `DataView` and the nine
 //! typed arrays (24.1, 24.2 and 22.2). `keys`, `values` and `entries` give iterator objects with
 //! a `next` method, and `Map`, `Set` and the typed arrays are iterable. The collection
-//! constructors read their argument through its `@@iterator` method (sections 23.1.1.1 to
+//! constructors read their argument through its `VectorCraftiterator` method (sections 23.1.1.1 to
 //! 23.4.1.1), so an object without one is a `TypeError`, and a `Map` entry that is not an object
 //! is a `TypeError` too. A typed array constructor given an object that is not a buffer or a typed
-//! array, and `%TypedArray%.from`, read a source with an `@@iterator` method through its iterator
+//! array, and `%TypedArray%.from`, read a source with an `VectorCraftiterator` method through its iterator
 //! and any other source as an array-like object, by index (sections 22.2.1.4 and 22.2.2.1). A
 //! typed array constructor converts a first argument that is not an object to a length. A buffer longer than the heap
 //! limit is a `RangeError`, and its bytes are checked against the heap before they are allocated.

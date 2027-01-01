@@ -822,7 +822,7 @@ fn data_scale(doc: &Document, unit: f64, canvas: f64, boards: &[(String, Rect)],
 /// to a graphic style keeps the link when [`use_styles`] gave `doc` the editing data's styles. The
 /// symbols' art is drawn as large as a document read from the layers draws it
 /// ([`scale_symbol_art`]): at the editing data's declared large canvas scale for EPS, and at the
-/// same trim-derived scale as [`use_styles`] for PDF. At its own size in data VectorCraft wrote.
+/// same trim-derived scale as [`use_styles`] for PDF. At its own size in data Vector for All wrote.
 /// Left as it is when `doc` has symbols
 /// already or the editing data has none this reads. `names` reads the symbols' names and keeps the
 /// notes on them.

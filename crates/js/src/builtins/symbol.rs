@@ -1,7 +1,7 @@
 //! `Symbol` (ECMA-262 11th edition, section 19.4, <https://262.ecma-international.org/11.0/>):
 //! the constructor with `Symbol.for`, `Symbol.keyFor` and the well-known Symbols, the methods of
 //! `Symbol.prototype`, `Object.getOwnPropertySymbols` (section 19.1.2.10),
-//! `Function.prototype[@@hasInstance]` (section 19.2.3.6) and `Date.prototype[@@toPrimitive]`
+//! `Function.prototype[VectorCrafthasInstance]` (section 19.2.3.6) and `Date.prototype[VectorCrafttoPrimitive]`
 //! (section 20.4.4.45). Installed in a realm with [`crate::Options::es2015`] only.
 
 use super::{arg, constructor, create_at, data, method, native, new_array};
@@ -141,12 +141,12 @@ fn description(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResu
     Ok(sym.description().map_or(Value::Undefined, |d| Value::String(d.clone())))
 }
 
-/// `Symbol.prototype[@@toPrimitive](hint)` (section 19.4.3.5).
+/// `Symbol.prototype[VectorCrafttoPrimitive](hint)` (section 19.4.3.5).
 fn symbol_to_primitive(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResult<Value> {
     this_symbol(interp, &this, "[Symbol.toPrimitive]").map(Value::Symbol)
 }
 
-/// `Date.prototype[@@toPrimitive](hint)` (section 20.4.4.45): OrdinaryToPrimitive of any object,
+/// `Date.prototype[VectorCrafttoPrimitive](hint)` (section 20.4.4.45): OrdinaryToPrimitive of any object,
 /// `toString` first for the hints `"string"` and `"default"` and `valueOf` first for `"number"`.
 /// Any other hint, or a `this` that is not an object, throws a `TypeError`.
 fn date_to_primitive(interp: &mut Interp, this: Value, args: &[Value], _: bool) -> JsResult<Value> {
@@ -195,7 +195,7 @@ fn get_own_property_symbols(interp: &mut Interp, _: Value, args: &[Value], _: bo
     })
 }
 
-/// `Function.prototype[@@hasInstance](v)` (section 19.2.3.6): OrdinaryHasInstance.
+/// `Function.prototype[VectorCrafthasInstance](v)` (section 19.2.3.6): OrdinaryHasInstance.
 fn function_has_instance(interp: &mut Interp, this: Value, args: &[Value], _: bool) -> JsResult<Value> {
     interp.ordinary_has_instance(&arg(args, 0), &this).map(Value::Bool)
 }

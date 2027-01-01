@@ -1,8 +1,8 @@
 //! The iterators of arrays, strings and `arguments` objects (ECMA-262 11th edition,
 //! <https://262.ecma-international.org/11.0/>): `%IteratorPrototype%` (section 25.1.2),
-//! `%ArrayIteratorPrototype%` with `Array.prototype.values`, `keys`, `entries` and `@@iterator`
-//! (sections 22.1.3 and 22.1.5), `%StringIteratorPrototype%` with `String.prototype[@@iterator]`
-//! (sections 21.1.3.29 and 21.1.5), which steps by code point, and the `@@iterator` of every
+//! `%ArrayIteratorPrototype%` with `Array.prototype.values`, `keys`, `entries` and `VectorCraftiterator`
+//! (sections 22.1.3 and 22.1.5), `%StringIteratorPrototype%` with `String.prototype[VectorCraftiterator]`
+//! (sections 21.1.3.29 and 21.1.5), which steps by code point, and the `VectorCraftiterator` of every
 //! `arguments` object (section 9.4.4). Installed in a realm with [`crate::Options::es2015`] only.
 //!
 //! An iterator's `next` takes a unit of fuel for each step. An Array Iterator reads its object's
@@ -65,14 +65,14 @@ pub(super) fn install(interp: &mut Interp) -> JsResult<()> {
     Ok(())
 }
 
-/// Gives a new `arguments` object its `@@iterator`, `%ArrayProto_values%` (section 9.4.4.6,
+/// Gives a new `arguments` object its `VectorCraftiterator`, `%ArrayProto_values%` (section 9.4.4.6,
 /// step 20, and section 9.4.4.7, step 7), in a realm that has it.
 pub(crate) fn define_arguments_iterator(interp: &mut Interp, a: ObjId) -> JsResult<()> {
     let (Some(objects), Some(sym)) = (interp.symbols.objects, interp.well_known(|w| &w.iterator)) else { return Ok(()) };
     interp.define_sym(a, sym, Prop::Data { value: Value::Object(objects.array_values), flags: HIDDEN })
 }
 
-/// `%IteratorPrototype%[@@iterator]()` (section 25.1.2.1): the iterator itself.
+/// `%IteratorPrototype%[VectorCraftiterator]()` (section 25.1.2.1): the iterator itself.
 fn return_this(_: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResult<Value> {
     Ok(this)
 }
@@ -106,7 +106,7 @@ fn create_array_iterator(interp: &mut Interp, this: &Value, kind: ArrayKind) -> 
     new_iterator(interp, proto, IterState::Array { target: Some(o), next: 0.0, kind }, Value::Object(o))
 }
 
-/// `Array.prototype.values()` (section 22.1.3.32), which is also `Array.prototype[@@iterator]`.
+/// `Array.prototype.values()` (section 22.1.3.32), which is also `Array.prototype[VectorCraftiterator]`.
 fn array_values(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResult<Value> {
     create_array_iterator(interp, &this, ArrayKind::Values)
 }
@@ -121,7 +121,7 @@ fn array_entries(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsRe
     create_array_iterator(interp, &this, ArrayKind::Entries)
 }
 
-/// `String.prototype[@@iterator]()` (section 21.1.3.29).
+/// `String.prototype[VectorCraftiterator]()` (section 21.1.3.29).
 fn string_iterator(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResult<Value> {
     if this.is_nullish() {
         return Err(interp.type_error("String.prototype[Symbol.iterator] was called on null or undefined"));

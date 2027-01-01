@@ -1,16 +1,16 @@
 //! Agents in the open window: the CLI's side of the person's consent.
 //!
-//! While agents may use VectorCraft (“Let AI agents use this window” in Preferences › AI
+//! While agents may use Vector for All (“Let AI agents use this window” in Preferences › AI
 //! Integrations, or with the suite's `AI-MCP` flag the launcher's *Settings › AI agents* switch
-//! naming VectorCraft; [`allowed_now`]), the desktop app serves its control channel on loopback and publishes where in its
+//! naming Vector for All; [`allowed_now`]), the desktop app serves its control channel on loopback and publishes where in its
 //! settings folder (`craft::automation::agents::AgentLink`, `vectorcraft_ui_egui::agents`). Plain
 //! `vectorcraft-cli mcp` reads that file on every tool call ([`LiveBackend`], over the shared
 //! `craft::automation::agents::Live`), so an MCP client's configuration holds no port and no token,
 //! and the app may start, quit or move to another port while the client stays connected. Adding
-//! VectorCraft to MCP clients is the launcher's job (one entry for every Craft app); VectorCraft
+//! Vector for All to MCP clients is the launcher's job (one entry for every Craft app); Vector for All
 //! writes no client configuration.
 //!
-//! What is VectorCraft's here: its launcher id, its window client ([`Window`], which makes the app
+//! What is Vector for All's here: its launcher id, its window client ([`Window`], which makes the app
 //! prove it holds the token before it proves it holds it too) and its headless session
 //! ([`Headless`] with the agent folders as automation roots).
 
@@ -33,19 +33,19 @@ use vectorcraft_engine::file_access::{Access, AutomationRoots};
 use crate::backend::Backend;
 use crate::headless::Headless;
 
-/// The id the ArtCraft Launcher's app list names VectorCraft by (its catalog id).
+/// The id the Resources for All's app list names Vector for All by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "vectorcraft";
 /// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/VectorCraft`).
-pub const APP_NAME: &str = "VectorCraft";
+pub const APP_NAME: &str = "Vector for All";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "vectorcraft";
 /// The method the `agent_folders` tool calls: the folders this session's file commands may use.
 pub const FOLDERS_METHOD: &str = "agent.folders";
 /// What a tool that needs the window says in a session without one.
-pub const NEEDS_WINDOW: &str = "needs the open VectorCraft window: open VectorCraft, let agents use it (Let AI agents use this window in Preferences › AI Integrations, or with the suite's AI-MCP flag the ArtCraft Launcher's Settings › AI agents switch) and run `vectorcraft-cli mcp` without --headless or automation roots";
+pub const NEEDS_WINDOW: &str = "needs the open Vector for All window: open Vector for All, let agents use it (Let AI agents use this window in Preferences › AI Integrations, or with the suite's AI-MCP flag the Resources for All's Settings › AI agents switch) and run `vectorcraft-cli mcp` without --headless or automation roots";
 
-/// Whether the person lets agents use VectorCraft now: with the suite's `AI-MCP` flag, the
-/// launcher's switch; without it, VectorCraft's own consent, “Let AI agents use this window” in Preferences › AI
+/// Whether the person lets agents use Vector for All now: with the suite's `AI-MCP` flag, the
+/// launcher's switch; without it, Vector for All's own consent, “Let AI agents use this window” in Preferences › AI
 /// Integrations (`connect_agents`, as the window reads it). Allow Agent Control off still refuses
 /// them either way.
 pub fn allowed_now(connect_agents: bool) -> bool {
@@ -125,11 +125,11 @@ impl Window {
             return Err(format!("{} answered the challenge without a proof; the agent token was not used", self.addr));
         };
         if !security::proof_matches(&self.token, ProofRole::Server, &client_nonce, &server_nonce, &server_proof) {
-            return Err(format!("{} could not prove it holds VectorCraft's agent token; nothing was sent to it", self.addr));
+            return Err(format!("{} could not prove it holds Vector for All's agent token; nothing was sent to it", self.addr));
         }
         let proof = security::handshake_proof(&self.token, ProofRole::Client, &client_nonce, &server_nonce).map_err(|e| e.to_string())?;
         round_trip(&mut conn, 0, security::AUTH_METHOD, json!({"proof": proof}), false)?
-            .map_err(|e| format!("VectorCraft refused the agent token: {e}"))?;
+            .map_err(|e| format!("Vector for All refused the agent token: {e}"))?;
         self.conn = Some(conn);
         Ok(())
     }
@@ -193,7 +193,7 @@ fn read_line(reader: &mut BufReader<TcpStream>, deadline: Instant, cancellable: 
 impl Backend for Window {
     fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
         if self.conn.is_none() {
-            self.connect().map_err(|e| format!("the VectorCraft window is not reachable: {e}; `{method}`: nothing was sent"))?;
+            self.connect().map_err(|e| format!("the Vector for All window is not reachable: {e}; `{method}`: nothing was sent"))?;
         }
         let id = self.next_id;
         self.next_id = self.next_id.wrapping_add(1).max(1);
@@ -206,10 +206,10 @@ impl Backend for Window {
                 self.conn = None;
                 if e == "cancelled" {
                     return Err(format!(
-                        "the VectorCraft window: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
+                        "the Vector for All window: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
                     ));
                 }
-                Err(format!("lost the connection to the VectorCraft window ({e}); `{method}` may or may not have run: inspect state before retrying"))
+                Err(format!("lost the connection to the Vector for All window ({e}); `{method}` may or may not have run: inspect state before retrying"))
             }
         }
     }
@@ -219,7 +219,7 @@ impl Backend for Window {
     }
 
     fn describe(&self) -> String {
-        format!("the open VectorCraft window ({})", self.addr)
+        format!("the open Vector for All window ({})", self.addr)
     }
 }
 
@@ -249,7 +249,7 @@ pub struct LiveConfig {
     /// Starts the app; `None` when this install can't.
     pub launch: Option<shared::LaunchFn>,
     pub launch_timeout: Duration,
-    /// Reads the agent settings and “Let AI agents use this window” (VectorCraft's own consent
+    /// Reads the agent settings and “Let AI agents use this window” (Vector for All's own consent
     /// without the `AI-MCP` flag) saved in the settings folder, both from one read, so a save in
     /// between can't mix them; `None` reads the settings with `read_settings` and the consent as off.
     pub read_agents: Option<ReadAgents>,
@@ -376,7 +376,7 @@ impl Backend for LiveBackend {
     }
 
     fn describe(&self) -> String {
-        "the open VectorCraft window while AI agents may use it (Let AI agents use this window in Preferences › AI Integrations, or with the AI-MCP flag ArtCraft Launcher › Settings › AI agents), otherwise a session without a window"
+        "the open Vector for All window while AI agents may use it (Let AI agents use this window in Preferences › AI Integrations, or with the AI-MCP flag Resources for All › Settings › AI agents), otherwise a session without a window"
             .into()
     }
 }

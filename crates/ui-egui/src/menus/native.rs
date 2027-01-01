@@ -9,7 +9,7 @@ use crate::VectorcraftApp;
 use crate::menus::model::{APP_NAME, item_title, last_press, recording_shortcut, refresh, state_key, translate_label};
 use crate::menus::{command_shortcuts, item_shortcut_in, unbound};
 
-/// The layout options every Mac layout of VectorCraft's menus uses: the app's name and its
+/// The layout options every Mac layout of Vector for All's menus uses: the app's name and its
 /// translation of the labels the layout writes itself.
 pub(crate) fn options() -> LayoutOptions<'static> {
     LayoutOptions::new(APP_NAME).label(&translate_label)
@@ -66,7 +66,7 @@ pub(crate) fn sync(app: &mut VectorcraftApp, ctx: &egui::Context) {
         mac_layout(&stated(app), &options)
     };
     for c in menu.sync_with(&state, read) {
-        log::info!("menu: {} is {} on macOS and {} in VectorCraft, which keeps it", c.shortcut.portable(), c.system, c.command.id);
+        log::info!("menu: {} is {} on macOS and {} in Vector for All, which keeps it", c.shortcut.portable(), c.system, c.command.id);
     }
     app.services.native_menu = Some(menu);
 }

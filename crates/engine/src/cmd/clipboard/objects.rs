@@ -1,13 +1,13 @@
-//! VectorCraft objects as craft-objects payloads, the format other Craft apps copy and paste.
+//! Vector for All objects as craft-objects payloads, the format other Craft apps copy and paste.
 //!
 //! Copy ([`to_objects`]) writes the objects in source page points (the source artboard's top-left
-//! at the origin) with no transforms, as VectorCraft holds them. What the format's core can't
+//! at the origin) with no transforms, as Vector for All holds them. What the format's core can't
 //! carry (effects, brushes, width profiles, opacity masks, patterns, live objects, ...) is listed
-//! in the node's `requires` under a VectorCraft name no reader knows, so every reader draws the
+//! in the node's `requires` under a Vector for All name no reader knows, so every reader draws the
 //! node's fallback: the node expanded as Object › Expand expands it, or, where that still holds
 //! something the core can't carry, a rendered PNG.
 //!
-//! Paste ([`from_objects`]) bakes each node's transform into its geometry (VectorCraft has no
+//! Paste ([`from_objects`]) bakes each node's transform into its geometry (Vector for All has no
 //! per-node transform; images keep theirs) and returns a [`Clipboard`] the existing paste path
 //! takes as it takes a same-app copy.
 

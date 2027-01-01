@@ -590,7 +590,7 @@ fn resolve_rooted(interp: &mut Interp, settings: &Settings, holder: ObjId, k: &K
 /// set), as section 15.12.3 applies them in Str step 4, step 4.b.ii and step 5. Returns `None`
 /// for any other value. The conversion is ToPrimitive (section 9.1) with the Number or String
 /// hint, so `valueOf` and `toString` are looked up along the object's whole prototype chain, and
-/// in a realm with [`crate::Options::es2015`] an `@@toPrimitive` method on the object is called
+/// in a realm with [`crate::Options::es2015`] an `VectorCrafttoPrimitive` method on the object is called
 /// first (ECMA-262 11th edition, section 7.1.1).
 fn unwrap_primitive(interp: &mut Interp, v: &Value, as_string: bool) -> JsResult<Option<Value>> {
     let Value::Object(o) = v else { return Ok(None) };

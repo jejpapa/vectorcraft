@@ -665,7 +665,7 @@ fn node_color_at(s: &mut Sampler, levels: &mut [Option<Document>], n: &Node, on_
     }
 }
 
-/// The color the art of placed document `pd` (a linked PDF page, a placed `.ai` or VectorCraft
+/// The color the art of placed document `pd` (a linked PDF page, a placed `.ai` or Vector for All
 /// file) shows at `p`. The sampler uses the file's own coordinates, images, symbols and patterns.
 /// A nested placed document uses cached art only when its full bytes are accessible from storage
 /// or the permission-checked file cache. With only a saved preview or at the art depth limit,

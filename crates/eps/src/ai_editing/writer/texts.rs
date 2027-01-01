@@ -645,7 +645,7 @@ fn font_name(st: &CharStyle) -> FontRecord {
             // instance's: an app that opens the file takes the name for that instance and, without
             // its design vector, sets the variable font's default instance (#6756). So the record
             // names the instance, at its own setting, unless the run selects that static version.
-            // VectorCraft's own reader takes that record for the variable face, so `font_kept`
+            // Vector for All's own reader takes that record for the variable face, so `font_kept`
             // reports the change. Only a family whose traits are variable has its installed files
             // loaded for the search; before the font catalog scan has run, only loaded faces count.
             let instance =

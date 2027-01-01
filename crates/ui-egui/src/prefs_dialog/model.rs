@@ -135,8 +135,8 @@ fn remove_option_changes(value: &mut Value, changes: &Value) {
 pub(super) const AGENTS_KEY: &str = "integrations";
 
 /// Preferences › AI Integrations: the framework's Agents page over the agent settings in the draft. With the suite's
-/// `AI-MCP` flag the ArtCraft Launcher's switch decides and the page shows the link, the folders and the closed-app
-/// choice. Without it, Let AI agents use this window ([`crate::agents::CONNECT_AGENTS`], VectorCraft's own consent)
+/// `AI-MCP` flag the Resources for All's switch decides and the page shows the link, the folders and the closed-app
+/// choice. Without it, Let AI agents use this window ([`crate::agents::CONNECT_AGENTS`], Vector for All's own consent)
 /// comes first, under a line that says what it does, then the page's Allow Agent Control (a veto either way) and
 /// Control Port. A pass driven by the agent link or the control channel (a simulated click or key) changes none of
 /// them: an agent can't grant itself access. Returns whether the draft changed.
@@ -220,7 +220,7 @@ const UNREAD: [&str; 4] = ["scratchPrimary", "scratchSecondary", "copyAicb", "ai
 
 /// The note under a setting the desktop app reads once, when it starts.
 fn applies_at_start() -> String {
-    tl!("Applies the next time VectorCraft starts.").to_string()
+    tl!("Applies the next time Vector for All starts.").to_string()
 }
 
 /// The search text of the row `key` labeled `english`: the label, the key, its section's title in the interface's
@@ -337,11 +337,11 @@ impl Live<'_> {
                     notes.push(applies_at_start());
                 }
                 // Where the desktop draws the frame, its title bar stays with this option on or off until
-                // VectorCraft Title Bar on Every Desktop is turned on.
+                // Vector for All Title Bar on Every Desktop is turned on.
                 if APP_TITLE_BAR_SHOWN && self.app.desktop_keeps_frame && !from_env && !self.bool_of("appTitleBar") {
                     notes.push(
                         tl!(
-                            "This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off."
+                            "This desktop draws the window's title bar with this option on or off while Vector for All Title Bar on Every Desktop is off."
                         )
                         .to_string(),
                     );
@@ -668,7 +668,7 @@ impl PreferencesModel for Live<'_> {
         #[cfg(not(target_arch = "wasm32"))]
         if self.app.agents.is_some() {
             use crate::agents::PAGE_TITLE;
-            let keywords = "agents AI MCP ArtCraft Launcher control port folders";
+            let keywords = "agents AI MCP Resources for All control port folders";
             pages.push(PageSpec::custom(PAGE_TITLE, tl!(PAGE_TITLE)).keywords(keywords).resettable(false));
         }
         pages

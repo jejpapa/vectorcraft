@@ -1,4 +1,4 @@
-//! The VectorCraft brand mark: the app icon (the engraved dragon, `assets/app-icon/`, see its
+//! The Vector for All brand mark: the app icon (the engraved dragon, `assets/app-icon/`, see its
 //! README). The PNG carries the icon's rounded corners; it is decoded once and shared by the app
 //! bar's `Picture` and the About box, which upload and mipmap it themselves.
 

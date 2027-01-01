@@ -34,9 +34,9 @@ pub fn editor_copy_published(ctx: &egui::Context) {
 /// or could not be: a later copy in another app changes it.
 type Held = Option<Vec<u8>>;
 
-/// VectorCraft's private flavour ([`PRIVATE`]) under each platform's name: a copy another
-/// VectorCraft process pastes exactly.
-pub static VECTORCRAFT_CLIP: ClipFormat = ClipFormat { mime: PRIVATE, macos: "com.storytold.vectorcraft.clip.v1", windows: "VectorCraft Clip v1" };
+/// Vector for All's private flavour ([`PRIVATE`]) under each platform's name: a copy another
+/// Vector for All process pastes exactly.
+pub static VECTORCRAFT_CLIP: ClipFormat = ClipFormat { mime: PRIVATE, macos: "com.storytold.vectorcraft.clip.v1", windows: "Vector for All Clip v1" };
 
 /// Registers the app's own clipboard formats, so every system clipboard of the process writes and
 /// reads them under their platform names. Called once at startup.
@@ -45,11 +45,11 @@ pub fn register_formats() {
 }
 
 /// The system clipboard's size limits: craft-libs' defaults, which the other Craft apps copy and
-/// paste under too. The clipboard leaves VectorCraft's copy or the objects out of a Copy when
+/// paste under too. The clipboard leaves Vector for All's copy or the objects out of a Copy when
 /// larger than `app_bytes`, and a paste reads either up to the same size, on Windows too.
 pub const CLIPBOARD_LIMITS: ClipboardLimits = ClipboardLimits::DEFAULT;
 
-/// What a Copy of `clip` offers, best first: VectorCraft's own copy ([`VECTORCRAFT_CLIP`]), the
+/// What a Copy of `clip` offers, best first: Vector for All's own copy ([`VECTORCRAFT_CLIP`]), the
 /// Craft apps' objects ([`CRAFT_OBJECTS`]), then SVG, PDF, PNG and EMF as Include SVG Code (`svg`),
 /// On Copy: PDF (`pdf`) and the system clipboard (`emf`) offer them
 /// ([`InternalClipboard::flavour_types`]), and text last: type's text, or the SVG markup. The
@@ -121,7 +121,7 @@ fn hash_of(data: &[u8]) -> u64 {
     h.finish()
 }
 
-/// What a paste read from the system clipboard: a copy decoded from VectorCraft's private flavour
+/// What a paste read from the system clipboard: a copy decoded from Vector for All's private flavour
 /// or the Craft apps' objects ([`COPIES`]) with what the paste drops, or another flavour to import.
 pub(crate) enum SystemPaste {
     Copy(Box<InternalClipboard>, Report),
@@ -1047,7 +1047,7 @@ impl VectorcraftApp {
 
     /// [`Self::publish_clipboard`], with the SVG left out when `svg_refused`.
     fn publish_clipboard_with(&mut self, cut: bool, svg_refused: bool) {
-        // Ruler guides copied alone stay in VectorCraft, but the Copy still replaces what the
+        // Ruler guides copied alone stay in Vector for All, but the Copy still replaces what the
         // system clipboard held: it is emptied, so the next Paste takes the guides rather than
         // what another app copied before, and what another app copies after still wins (#3226).
         if !self.session.clipboard.has_art() {
@@ -1451,7 +1451,7 @@ impl VectorcraftApp {
         }
     }
 
-    /// Work that reads VectorCraft's copy from another process or the Craft apps' objects
+    /// Work that reads Vector for All's copy from another process or the Craft apps' objects
     /// ([`COPIES`]) off the UI thread and decodes it there; when neither decodes, the work reads
     /// the other formats ([`Self::read_system_flavour_later`]), and with none of those either it
     /// fails ([`UNREADABLE`]): the internal clipboard is not what the clipboard holds. `None` when no

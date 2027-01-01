@@ -536,7 +536,7 @@ fn object_ctor(interp: &mut Interp, _: Value, args: &[Value], _: bool) -> JsResu
 }
 
 /// `Object.prototype.toString` (section 15.2.4.2). In a run with [`crate::Options::es2015`], a
-/// string `@@toStringTag` takes the place of the class name (ECMA-262 11th edition, section
+/// string `VectorCrafttoStringTag` takes the place of the class name (ECMA-262 11th edition, section
 /// 19.1.3.6).
 fn object_to_string(interp: &mut Interp, this: Value, _: &[Value], _: bool) -> JsResult<Value> {
     // With `$.localize` on, a localization object gives its text for the current locale.

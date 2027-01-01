@@ -13,7 +13,7 @@ use super::FolderStore;
 use crate::store::{is_plain, read_capped_plain};
 
 pub(super) const MARK: &str = ".vectorcraft-recovery-area";
-const MAGIC: &[u8] = b"VectorCraft Data Recovery v1\n";
+const MAGIC: &[u8] = b"Vector for All Data Recovery v1\n";
 const ID: usize = 16;
 const AREA: usize = MAGIC.len() + ID + 32;
 const RECEIPT: usize = 32 + 32 + 32;

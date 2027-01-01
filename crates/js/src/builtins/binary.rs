@@ -16,8 +16,8 @@
 //! a method visits takes a unit of fuel, and a sort's comparisons take one each.
 //!
 //! Constructing from an object that is not a buffer or a typed array, and `%TypedArray%.from`,
-//! read a source with an `@@iterator` method through its iterator (a string by code point), and
-//! any other source as an array-like object, by index. `%TypedArray%.prototype[@@iterator]` is
+//! read a source with an `VectorCraftiterator` method through its iterator (a string by code point), and
+//! any other source as an array-like object, by index. `%TypedArray%.prototype[VectorCraftiterator]` is
 //! `values`. A constructor given a primitive string reads it as a length.
 
 use super::collections::{getter, length_of, new_iter, new_proto};
@@ -122,7 +122,7 @@ fn install_typed_arrays(interp: &mut Interp) -> JsResult<()> {
     for (name, f, length) in methods {
         method(interp, proto, name, f, length)?;
     }
-    // `%TypedArray%.prototype[@@iterator]` is `values` (section 22.2.3.30).
+    // `%TypedArray%.prototype[VectorCraftiterator]` is `values` (section 22.2.3.30).
     if let Some(iterator) = interp.well_known(|w| &w.iterator) {
         let values = interp.get_from(proto, &key("values"), &Value::Object(proto))?;
         interp.define_sym(proto, iterator, crate::heap::Prop::Data { value: values, flags: HIDDEN })?;
@@ -513,7 +513,7 @@ fn relative(interp: &mut Interp, v: &Value, len: usize, default: usize) -> JsRes
 
 /// The `constructor` steps of SpeciesConstructor (section 7.3.20): reads `o.constructor` and
 /// throws a `TypeError` when it is neither `undefined` nor an object. The language has no
-/// `@@species`, so the result is always made with the intrinsic constructor.
+/// `VectorCraftspecies`, so the result is always made with the intrinsic constructor.
 fn species_check(interp: &mut Interp, o: ObjId, name: &str) -> JsResult<()> {
     let c = interp.get_from(o, &key("constructor"), &Value::Object(o))?;
     if matches!(c, Value::Undefined | Value::Object(_)) {
@@ -707,7 +707,7 @@ fn typed_ctor(interp: &mut Interp, args: &[Value], constructing: bool, elem: Ele
 
 /// TypedArrayFrom (section 22.2.2.1.1): a typed array with the values of `items`, made by `make`
 /// once their number is known, each value mapped with `map` (the function and its `this`) when
-/// one is given and converted with ToNumber. An `items` with an `@@iterator` method is read
+/// one is given and converted with ToNumber. An `items` with an `VectorCraftiterator` method is read
 /// through its iterator to the end before the typed array is made. Any other value is read as
 /// an array-like object, each element read, mapped and written before the next is read.
 fn typed_array_from(

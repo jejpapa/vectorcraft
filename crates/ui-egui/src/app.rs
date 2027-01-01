@@ -53,7 +53,7 @@ pub(crate) mod view;
 
 pub use fonts::MAX_RECENT_FONTS;
 
-/// VectorCraft as the framework's services know it: the settings id, the name and the version.
+/// Vector for All as the framework's services know it: the settings id, the name and the version.
 /// A nightly build gives its own name and feed version; the id stays the stable one, since the
 /// runtime keys a theme's `[apps.<id>]` pins on it.
 fn app_info() -> AppInfo {
@@ -376,7 +376,7 @@ impl VectorcraftApp {
     }
 
     /// Lets agents into this window while the person lets them use it (“Let AI agents use this
-    /// window”, or with the `AI-MCP` flag the ArtCraft Launcher's switch; [`crate::agents`]): their requests, the input they inject and the saves they start read and
+    /// window”, or with the `AI-MCP` flag the Resources for All's switch; [`crate::agents`]): their requests, the input they inject and the saves they start read and
     /// write only inside the agent folders, as with [`Self::with_automation_roots`].
     #[cfg(not(target_arch = "wasm32"))]
     pub fn with_agents(mut self, agents: crate::agents::Agents) -> Self {

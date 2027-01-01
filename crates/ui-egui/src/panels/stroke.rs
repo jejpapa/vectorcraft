@@ -659,7 +659,7 @@ pub(crate) fn link_field(app: &mut VectorcraftApp, ui: &mut Ui, label: &'static 
 pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     use craft::ui::runtime::env::{WordRows, WordsOverride, with_env};
 
-    // VectorCraft's catalog calls the editor's "Miter limit" field "Miter Limit". The words are set outside the
+    // Vector for All's catalog calls the editor's "Miter limit" field "Miter Limit". The words are set outside the
     // group, whose measuring run may not set them.
     let word = craft::i18n::Word::keyed("strokeEditor.miterLimit", "Miter limit");
     let lang = app.ui_language();

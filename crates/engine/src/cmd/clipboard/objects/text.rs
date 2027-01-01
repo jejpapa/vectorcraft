@@ -1,4 +1,4 @@
-//! Text nodes: VectorCraft type as craft-objects text and stories, and back.
+//! Text nodes: Vector for All type as craft-objects text and stories, and back.
 //!
 //! Each copied type object is a story of its own: a frame of a thread holds its share of the story
 //! as its own text, and the clipboard keeps no threads. A pasted story that flows through several
@@ -409,7 +409,7 @@ fn auto_rtl(text: &str) -> bool {
     unicode_bidi::get_base_direction(text) == unicode_bidi::Direction::Rtl
 }
 
-/// Paragraph attributes `p` of paragraph `text` resolved for the format. VectorCraft's tab stops
+/// Paragraph attributes `p` of paragraph `text` resolved for the format. Vector for All's tab stops
 /// are measured from the left edge of the text, the format's from the start indent.
 fn para_attrs(p: &ParaStyle, text: &str) -> co::ParaAttrs {
     let rtl = match p.direction {
@@ -451,7 +451,7 @@ fn para_attrs(p: &ParaStyle, text: &str) -> co::ParaAttrs {
     }
 }
 
-/// Paste: VectorCraft's node for text node `node`, in the node's own space; the reader places it
+/// Paste: Vector for All's node for text node `node`, in the node's own space; the reader places it
 /// by the node's transform. `None`: the reader draws the node's fallback.
 pub(super) fn from_objects(r: &mut Reader, node: &co::Node, _text: &co::Text) -> Option<Node> {
     let t = r.texts.remove(&node.id)?;
@@ -588,7 +588,7 @@ fn styles(r: &mut Reader) {
         chars.iter().map(|s| TextStyleDef { name: s.name.clone(), attrs: char_style_attrs(&char_style(r, &s.attrs)) }).collect();
     let paras: Vec<TextStyleDef> =
         r.payload.para_styles.iter().map(|s| TextStyleDef { name: s.name.clone(), attrs: para_style_attrs(&para_style(&s.attrs, "")) }).collect();
-    // VectorCraft paragraph styles hold paragraph attributes only; runs keep the look.
+    // Vector for All paragraph styles hold paragraph attributes only; runs keep the look.
     if r.payload.para_styles.iter().any(|s| s.char.is_some()) {
         r.report.drop_feature(Feature::ParaStyle);
     }
@@ -606,7 +606,7 @@ fn frame_type(r: &mut Reader, text: &co::Text) -> TextObject {
             t.area = area_options(r, text);
         }
         co::Frame::OnPath { path, start, end, flip } => {
-            // VectorCraft's end bracket: none at the end of an open path, or once round a closed one.
+            // Vector for All's end bracket: none at the end of an open path, or once round a closed one.
             let end = if path.closed { ((end - start).rem_euclid(1.0) > 1e-9).then_some(*end) } else { (*end < 1.0).then_some(*end) };
             t.kind = TextKind::OnPath { path: SubPath::to_geom(std::slice::from_ref(path)), start: *start, end };
             if *flip {
@@ -678,8 +678,8 @@ fn story_runs(r: &mut Reader, story: &co::Story) -> (Vec<TextRun>, Vec<ParaStyle
     (runs, paras)
 }
 
-/// VectorCraft's character attributes for `a`. A font that isn't installed keeps its family and
-/// style, which VectorCraft draws in its fallback font until it is.
+/// Vector for All's character attributes for `a`. A font that isn't installed keeps its family and
+/// style, which Vector for All draws in its fallback font until it is.
 fn char_style(r: &mut Reader, a: &co::CharAttrs) -> CharStyle {
     let mut s = CharStyle::default();
     (s.font_family, s.font_style) = font_names(r, a.font);
@@ -762,7 +762,7 @@ fn font_names(r: &mut Reader, id: co::FontId) -> (String, String) {
     names
 }
 
-/// VectorCraft's paragraph attributes for `a`, of paragraph `text`.
+/// Vector for All's paragraph attributes for `a`, of paragraph `text`.
 fn para_style(a: &co::ParaAttrs, text: &str) -> ParaStyle {
     let rtl = a.direction == co::Direction::Rtl;
     let (left, right) = if rtl { (a.end_indent, a.start_indent) } else { (a.start_indent, a.end_indent) };

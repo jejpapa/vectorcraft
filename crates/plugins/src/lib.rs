@@ -1,6 +1,6 @@
-//! Sandboxed WebAssembly plug-ins for VectorCraft.
+//! Sandboxed WebAssembly plug-ins for Vector for All.
 //!
-//! A plug-in is a WebAssembly module that implements the VectorCraft plug-in ABI (v1, documented
+//! A plug-in is a WebAssembly module that implements the Vector for All plug-in ABI (v1, documented
 //! in `docs/plugins.md`). It runs in [`wasmi`], a pure-Rust interpreter, with:
 //!
 //! - **no host imports but those of API level 2** ([`host`]: progress, Cancel and log lines with
@@ -113,7 +113,7 @@ pub enum Error {
     #[error("cancelled")]
     Cancelled,
     /// Safe Mode is on ([`safe_mode`]): no plug-in loads or runs.
-    #[error("Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally")]
+    #[error("Safe Mode is on: plug-ins don't load or run until Vector for All starts normally")]
     SafeMode,
     /// The module lists permissions that no recorded grant gives this very module
     /// ([`registry::approved`]): it names them, comma-separated.

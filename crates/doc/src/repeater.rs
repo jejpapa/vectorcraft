@@ -176,7 +176,7 @@ pub struct RepeaterGrid {
 
 impl RepeaterGrid {
     /// The default grid for source shapes measuring `source`: one cell the size of the source,
-    /// at least 1 pt wide and high, with gaps a quarter of the cell. These are VectorCraft's own defaults.
+    /// at least 1 pt wide and high, with gaps a quarter of the cell. These are Vector for All's own defaults.
     pub fn for_source(source: Rect) -> Self {
         let (w, h) = (source.width().max(1.0), source.height().max(1.0));
         Self {

@@ -35,14 +35,14 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     let mut templates: Vec<Template> = TEMPLATES
         .iter()
         .filter_map(|name| vectorcraft_engine::cmd::newdoc::find(&app.session, name))
-        .map(|s| Template::new(s.name.clone(), s.name.clone(), s.size_label()).page(s.width, s.height))
+        .map(|s| Template::new(s.name.clone(), crate::i18n::t(&s.name).to_owned(), s.size_label()).page(s.width, s.height))
         .collect();
     // The card shows an upright page, as Letter's does; the dialog it opens sets the size.
     templates.push(Template::new(NEW_DIALOG_CARD, tl!("More Settings"), tl!("Custom size and units")).page(612.0, 792.0));
     let mut links = vec![];
     let discord = crate::credits::discord_url(app);
     if !discord.is_empty() {
-        links.push(StartLink::url(tl!("Join our Discord"), Some(IconId::new("message-circle")), discord).primary());
+        links.push(StartLink::url(tl!("Free photos, pictures, icons and templates"), Some(IconId::new("house")), discord).primary());
     }
     let mut pressed = None;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
@@ -58,15 +58,15 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     // Learn follows the presets, which stand right under New and Open as in production 0.24.1.
     let start = StartScreen::new(Bind::bound(&mut app.ui.home_view), Bind::bound(&mut app.ui.home_sort), &recent)
         .layout(StartLayout::Column)
-        .title(tl!("Welcome to VectorCraft"))
-        .subtitle(tl!("Vector illustration — fast, open, scriptable."))
+        .title(tl!("Welcome to Vector for All"))
+        .subtitle(tl!("Draw logos, icons and flyers with lines and shapes."))
         .new_label(tl!("New file"))
         .open_label(tl!("Open"))
         .max_recent(6)
         .templates(&templates)
         .templates_title(tl!("Quickly start a new file"))
         .links(&links)
-        .links_title(tl!("Community"))
+        .links_title(tl!("Resources for All"))
         .section(StartPlace::AfterSections, |ui, _| learn(ui, &mut pressed));
     let out = with_env(&mut child, set_env, |ui| start.show(ui));
     for action in out.actions {
@@ -79,7 +79,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     }
 }
 
-/// VectorCraft's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
+/// Vector for All's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
 /// English, a language whose catalog does not translate it keeps the framework's translation.
 // Workaround for craft-libs#4890: once the craft-libs pin includes it, the start screen's `recent_title` heads the
 // list, and this word row is removed.
@@ -135,10 +135,10 @@ fn learn(ui: &mut Ui, pressed: &mut Option<(&'static str, serde_json::Value)>) {
             for skill in SKILLS {
                 let card = Stack::new().surface(SurfaceKind::Raised).pad(Pad::Regular).gap(Gap::Stack).fill_width();
                 let _ = card.show(ui, |ui, _| {
-                    let _ = Text::new(skill.title).role(TypeRole::BodyStrong).show(ui);
+                    let _ = Text::new(crate::i18n::t(skill.title)).role(TypeRole::BodyStrong).show(ui);
                     let _ = Stack::new().gap(Gap::PageLink).show(ui, |ui, _| {
                         for t in skill.tutorials {
-                            if clicked(&Link::new(t.title).id_salt(t.id).show(ui)) {
+                            if clicked(&Link::new(crate::i18n::t(t.title)).id_salt(t.id).show(ui)) {
                                 tutorial = Some(t.id);
                             }
                         }

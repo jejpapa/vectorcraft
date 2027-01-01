@@ -925,7 +925,7 @@ struct DatasetOutput {
 }
 
 /// Lists numbered step outputs and reserves artboard file names for saves with any artboard or
-/// exports with multiple artboards. Per-artboard names count for VectorCraft, template, AI and AIT
+/// exports with multiple artboards. Per-artboard names count for Vector for All, template, AI and AIT
 /// saves and SVG, SVGZ, EPS, raster, DXF, EMF, WMF and AI exports. An Export for Screens or Export
 /// Assets step reserves the folder `{stem}` ([`rewrite_paths`]). The Folder destination writes
 /// `default_ext` (`vectorcraft` when it is empty).

@@ -26,7 +26,7 @@ pub(crate) fn install(interp: &mut Interp) -> JsResult<()> {
     // Configurable and not writable (section 25.5.3.1), unlike the `constructor` of the ordinary
     // built-in prototypes.
     data(interp, proto, "constructor", Value::Object(ctor), CONFIGURABLE)?;
-    // `AsyncFunction.prototype[@@toStringTag]` is "AsyncFunction", configurable only (section
+    // `AsyncFunction.prototype[VectorCrafttoStringTag]` is "AsyncFunction", configurable only (section
     // 25.5.3.2).
     if let Some(tag) = interp.well_known(|w| &w.to_string_tag) {
         interp.define_sym(proto, tag, Prop::Data { value: Value::str("AsyncFunction"), flags: CONFIGURABLE })?;

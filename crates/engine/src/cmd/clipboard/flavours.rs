@@ -36,7 +36,7 @@ pub const EMF: &str = "image/emf";
 /// beside, or instead of, a PDF (#1499).
 pub const EPS: &str = "application/postscript";
 /// A `.ai` or `.ait` file whose bytes are a PDF, copied in a file manager ([`file_flavour`]): Paste
-/// reads it as `document.open` does, from its editing data. The type is VectorCraft's own: no
+/// reads it as `document.open` does, from its editing data. The type is Vector for All's own: no
 /// system clipboard carries it, and Paste asks for [`PDF`] to get it.
 pub const AI: &str = "application/x-ai";
 /// A DXF drawing file copied in a file manager ([`file_flavour`]): Paste reads it with
@@ -52,13 +52,13 @@ pub const HPGL: &str = "application/vnd.hp-hpgl";
 #[cfg(feature = "craft-objects")]
 pub const OBJECTS: &str = "application/x-craft-objects-v1";
 /// What Paste reads from the system clipboard when it doesn't hold this process's own copy (whose
-/// snapshot Paste takes without a read), best first: a copy another VectorCraft process made
+/// snapshot Paste takes without a read), best first: a copy another Vector for All process made
 /// ([`PRIVATE`]), the Craft apps' objects ([`OBJECTS`]), then what other apps copy: vector art
 /// before text, text before bitmaps (word processors offer a picture of copied text too).
 #[cfg(feature = "craft-objects")]
 pub const PASTE_ORDER: [&str; 8] = [PRIVATE, OBJECTS, SVG, PDF, EPS, EMF, TEXT, BITMAP];
 /// What Paste reads from the system clipboard when it doesn't hold this process's own copy, best
-/// first: a copy another VectorCraft process made ([`PRIVATE`]), then what other apps copy.
+/// first: a copy another Vector for All process made ([`PRIVATE`]), then what other apps copy.
 #[cfg(not(feature = "craft-objects"))]
 pub const PASTE_ORDER: [&str; 7] = [PRIVATE, SVG, PDF, EPS, EMF, TEXT, BITMAP];
 /// How many of [`PASTE_ORDER`]'s types, from the first, are [`COPIES`].
@@ -250,7 +250,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Load Metafile into Clipboard",
             [],
             None,
-            "{dataBase64 (EMF or WMF bytes), center?: [x, y]} replace the clipboard with the picture's objects (paths, clipping groups, images, point type; the images they use), centred on `center` (default: the first artboard) → {count, warnings}; records VectorCraft doesn't read are skipped with one warning; a picture cut short by a reader limit, images and pattern brushes that can't be read, clips that can't be applied and raster operations other than a plain copy each add a warning; then run edit.paste",
+            "{dataBase64 (EMF or WMF bytes), center?: [x, y]} replace the clipboard with the picture's objects (paths, clipping groups, images, point type; the images they use), centred on `center` (default: the first artboard) → {count, warnings}; records Vector for All doesn't read are skipped with one warning; a picture cut short by a reader limit, images and pattern brushes that can't be read, clips that can't be applied and raster operations other than a plain copy each add a warning; then run edit.paste",
             has_doc,
             import_emf
         ),
@@ -471,7 +471,7 @@ impl Session {
     }
 
     /// Replace the clipboard with `clip` as it is: a copy pasted from the system clipboard (this
-    /// process's own, another VectorCraft process's or another Craft app's), which pastes as a
+    /// process's own, another Vector for All process's or another Craft app's), which pastes as a
     /// copy made here does.
     pub fn adopt_copy(&mut self, clip: Clipboard) {
         self.clipboard = clip;
